@@ -1,7 +1,7 @@
 # Exploring AWS Services Lab - Solution
 
-**Student Name:** [Your Name]  
-**Date Completed:** [Date]
+**Student Name:** [Ahmet Erdogan]  
+**Date Completed:** [02.02.2026]
 
 ---
 
@@ -10,40 +10,48 @@
 ### Part A: Service Discovery
 
 **EC2 (Compute):**
-- Purpose: [Your answer]
-- Screenshot: ![EC2 Dashboard](screenshots/console-navigation/ec2-dashboard.png)
+- Purpose: [EC2 provides servers, you are responsible for the OS. Whereas Lambda is "serverless". You upload the code, AWS handles the rest.]
+- Screenshot: ![EC2 Dashboard](<img width="1600" height="571" alt="image" src="https://github.com/user-attachments/assets/50288dc2-b737-437f-a48a-869fc436579c" />
+)
 
 **S3 (Storage):**
-- Purpose: [Your answer]
-- Screenshot: ![S3 Dashboard](screenshots/console-navigation/s3-dashboard.png)
+- Purpose: [ I would use the S3 in case I wanted the files visible for all on web. EBS is offers higher speed and lower latency, although lacks the accessability.]
+- Screenshot: ![S3 Dashboard](<img width="1257" height="666" alt="image" src="https://github.com/user-attachments/assets/d450229a-9b06-4bf4-8d2a-5f9e653e8b59" />
+)
 
 **RDS (Database):**
-- Purpose: [Your answer]
-- Screenshot: ![RDS Dashboard](screenshots/console-navigation/rds-dashboard.png)
+- Purpose: [RDS is for complex inqueries and data that requires stricht schema. DynamoDB is for massive scales of data processing and is unable to handle complex inqueries as good as RDS.]
+- Screenshot: ![RDS Dashboard](<img width="1600" height="626" alt="image" src="https://github.com/user-attachments/assets/e7cbd2df-cb78-4ce9-b1d5-c264f3a2f490" />
+)
 
 **VPC (Networking):**
-- Purpose: [Your answer]
-- Screenshot: ![VPC Dashboard](screenshots/console-navigation/vpc-dashboard.png)
+- Purpose: [Without a VPC the resources would be sitting on the internet. It acts as a private subnet and ensures for higher grades of security.]
+- Screenshot: ![VPC Dashboard](<img width="1600" height="618" alt="image" src="https://github.com/user-attachments/assets/470a19ca-6a60-4359-8532-321b0b8e7c94" />
+)
 
 **IAM (Security):**
-- Purpose: [Your answer]
-- Screenshot: ![IAM Dashboard](screenshots/console-navigation/iam-dashboard.png)
+- Purpose: [It monitors metrics, logs and alarms.]
+- Screenshot: ![IAM Dashboard](<img width="1600" height="694" alt="image" src="https://github.com/user-attachments/assets/2b8f0e65-a988-41a6-9b95-afc189f7525d" />
+)
 
 ### Part B: Console Features
 
-**Lambda Category:** [Which category?]
+**Lambda Category:** [Compute]
 
 **Pinned Services:**
-![S3 Pinned](screenshots/console-navigation/s3-pinned.png)
+![S3 Pinned](<img width="330" height="110" alt="image" src="https://github.com/user-attachments/assets/56d398bd-5762-4f39-b19d-e7b4d7e2a628" />
+)
 
 **Recently Visited:**
-![Recently Visited](screenshots/console-navigation/recently-visited.png)
+![Recently Visited](<img width="552" height="686" alt="image" src="https://github.com/user-attachments/assets/3af60e59-199f-43da-bdb3-3e97c230f4fc" />
+)
 
 **Region Selector:**
-![Region Changed](screenshots/console-navigation/region-selector.png)
-- Original region: [region]
-- Changed to: [region]
-- Changed back: [Yes/No]
+![Region Changed](<img width="578" height="708" alt="image" src="https://github.com/user-attachments/assets/ef1edaaf-b170-4864-92df-5fc49afa1046" />
+)
+- Original region: [us-east-1]
+- Changed to: [us-west-2]
+- Changed back: [Yes]
 
 ---
 
@@ -64,31 +72,31 @@
 
 **1. What's the difference between EC2 and Lambda?**
 
-[Your answer]
+[EC2 provides servers, you are responsible for the OS. Whereas Lambda is "serverless". You upload the code, AWS handles the rest.]
 
 ---
 
 **2. When would you use S3 vs EBS?**
 
-[Your answer]
+[I would use the S3 in case I wanted the files visible for all on web. EBS is offers higher speed and lower latency, although lacks the accessability.]
 
 ---
 
 **3. What's the difference between RDS and DynamoDB?**
 
-[Your answer]
+[RDS is for complex inqueries and data that requires stricht schema. DynamoDB is for massive scales of data processing and is unable to handle complex inqueries as good as RDS.]
 
 ---
 
 **4. Why do you need a VPC?**
 
-[Your answer]
+[Without a VPC the resources would be sitting on the internet. It acts as a private subnet and ensures for higher grades of security.]
 
 ---
 
 **5. What does CloudWatch monitor?**
 
-[Your answer]
+[It monitors metrics, logs and alarms.]
 
 ---
 
@@ -96,12 +104,14 @@
 
 ### CLI Version:
 ```
-[Paste output of: aws --version]
+[<img width="1600" height="806" alt="image" src="https://github.com/user-attachments/assets/ffe8c331-683b-40eb-89b9-11608f0f2255" />
+]
 ```
 
 ### Configuration:
 ```
-[Paste output of: aws configure list]
+[<img width="1600" height="806" alt="image" src="https://github.com/user-attachments/assets/3241d76e-b4c1-4c3b-913c-f42c85db44c7" />
+]
 ```
 
 ### CLI Outputs:
@@ -109,9 +119,11 @@
 See attached `cli-outputs.txt` file for all command outputs.
 
 **Key findings:**
-- My AWS Account ID: [account-id]
-- Default region: [region]
-- Number of regions available: [number]
+- My AWS Account ID: [<img width="1600" height="806" alt="image" src="https://github.com/user-attachments/assets/dc19668c-a55e-4c6e-938c-40dc720452ed" />
+]
+- Default region: [eu-west-2]
+- Number of regions available: [<img width="1600" height="806" alt="image" src="https://github.com/user-attachments/assets/184c1475-7320-4d34-82dd-c44cfad41e5b" />
+]
 
 ---
 
@@ -120,25 +132,25 @@ See attached `cli-outputs.txt` file for all command outputs.
 ### Pricing Worksheet:
 
 **1. EC2 t3.micro (Linux, us-east-1):**
-- On-Demand: $______ per hour
-- Monthly (730 hours): $______
-- Free Tier eligible: [Yes/No]
+- On-Demand: $___0.011___ per hour
+- Monthly (730 hours): $___1468.03___
+- Free Tier eligible: [No]
 - Free Tier details: [hours/month free]
 
 **2. S3 Standard Storage:**
-- 100 GB monthly cost: $______
-- Free Tier: First ___ GB free for 12 months
-- Cost per GB: $______
+- 100 GB monthly cost: $_2.3_____
+- Free Tier: First __30_ GB free for 12 months
+- Cost per GB: $___0.08___
 
 **3. RDS db.t3.micro (MySQL):**
-- Monthly cost: $______
+- Monthly cost: $__59.46____
 - Storage (20 GB): $______
 - Total: $______
 - Free Tier eligible: [Yes/No]
 
 **4. Data Transfer OUT:**
-- 100 GB cost: $______
-- First ___ GB free per month
+- 100 GB cost: $__9____
+- First __30_ GB free per month
 
 ### AWS Pricing Calculator Estimate:
 
@@ -185,31 +197,31 @@ See attached `cli-outputs.txt` file for all command outputs.
 ### Your Current Region:
 - Region Name: [e.g., US East (N. Virginia)]
 - Region Code: [e.g., us-east-1]
-- Number of AZs: ______
+- Number of AZs: _17_____
 
 ### Concept Questions:
 
 **What is the difference between a Region and an Availability Zone?**
 
-[Your answer]
+[AZ is a datacenter in a region]
 
 ---
 
 **Why does AWS have multiple regions?**
 
-[Your answer]
+[To ensure for the fastest speed and due to the compliance and data protection laws.]
 
 ---
 
 **How many Availability Zones does each region typically have?**
 
-[Your answer]
+[4-5]
 
 ---
 
 **Can you deploy resources in multiple regions simultaneously?**
 
-[Your answer]
+[Yes]
 
 ---
 
@@ -292,5 +304,5 @@ See attached `cli-outputs.txt` file for all command outputs.
 
 ---
 
-**Completed By:** [Your Name]  
-**Date:** [Date]
+**Completed By:** [Ahmet Erdogan]  
+**Date:** [02.02.2026]
