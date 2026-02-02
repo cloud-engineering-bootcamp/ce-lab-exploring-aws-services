@@ -132,6 +132,9 @@ aws ec2 describe-regions --output table
 # 3. Get your default region
 aws configure get region
 
+$ aws configure get region
+us-east-1
+
 # 4. List S3 buckets (might be empty)
 aws s3 ls
 ```
@@ -145,6 +148,9 @@ aws ec2 describe-instance-types --query 'InstanceTypes[?contains(InstanceType, `
 # Get information about your account
 aws iam get-account-summary
 ```
+aws iam get-account-summary
+
+An error occurred (InvalidClientTokenId) when calling the GetAccountSummary operation: The security token included in the request is invalid.
 
 ### Deliverables:
 - Save all command outputs to `cli-outputs.txt`
@@ -203,18 +209,22 @@ aws iam get-account-summary
 - How much memory does t3.medium have? ______
 
 **2. S3 Storage Classes:**
-- URL to S3 storage classes documentation: ____________
-- List all S3 storage classes: ____________
-- Which is cheapest for archive storage? ____________
+- URL to S3 storage classes documentation: Here are the answers for EC2 Instance Types:
+1. EC2 Instance Types:
+
+URL to EC2 instance types documentation:
+https://aws.amazon.com/ec2/instance-types/
+- List all S3 storage classes: __________2
+- Which is cheapest for archive storage? __________4 GB
 
 **3. IAM Best Practices:**
-- URL to IAM best practices: ____________
-- List 3 IAM best practices: ____________
+- URL to IAM best practices: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+- List 3 IAM best practices: Enable MFA, Grant least privilege , Use IAM roles for applications running on EC2
 
 **4. Free Tier Limits:**
-- URL to Free Tier page: ____________
-- How many hours of EC2 t2.micro per month? ______
-- How much S3 storage is free? ______
+- URL to Free Tier page: https://aws.amazon.com/free/
+- How many hours of EC2 t2.micro per month? 750 hours
+- How much S3 storage is free? 5 GB
 
 ### Deliverables:
 - Complete documentation worksheet in `SOLUTION.md`
@@ -227,15 +237,33 @@ aws iam get-account-summary
 ### Research and Document:
 
 **1. Your Current Region:**
-- Region Name: ____________
-- Region Code: ____________
-- Number of Availability Zones: ______
+- Region Name: US East (N. Virginia)
+- Region Code: us-east-1
+- Number of Availability Zones: 6 (us-east-1a, us-east-1b, us-east-1c, us-east-1d, us-east-1e, us-east-1f)
 
 **2. Find Answers:**
 - What is the difference between a Region and an Availability Zone?
+A Region is a separate geographic area (like US East in Virginia or Europe in Ireland) that contains multiple data centers. An Availability Zone (AZ) is one or more discrete data centers within a Region, each with independent power, cooling, and networking. Regions are completely isolated from each other, while AZs within a Region are connected through low-latency links. For example, us-east-1 is a Region, and us-east-1a, us-east-1b are Availability Zones within that Region.
+
 - Why does AWS have multiple regions?
+AWS has multiple regions for several key reasons:
+Data residency and compliance - Meet legal requirements to keep data within specific countries or jurisdictions (like GDPR in the EU)
+Latency reduction - Place resources closer to end users for faster performance
+Disaster recovery - Enable geographic redundancy so applications survive regional outages
+Global expansion - Serve customers worldwide with local presence
+Fault isolation - Issues in one region don't affect others
 - How many Availability Zones does each region typically have?
+Each AWS Region typically has 3-6 Availability Zones, with most modern regions having at least 3. For example:
+
+us-east-1 (N. Virginia): 6 AZs
+us-west-2 (Oregon): 4 AZs
+eu-west-1 (Ireland): 3 AZs
+ap-southeast-1 (Singapore): 3 AZs
+
+AWS guarantees at least 3 AZs for most regions to enable high availability architectures.
+
 - Can you deploy resources in multiple regions simultaneously?
+Yes, you can deploy resources in multiple regions simultaneously. However, you must explicitly configure this, resources don't automatically replicate across regions. Each region operates independently, so multi-region deployments require intentional architecture and configuration.
 
 **3. Region Selection Criteria:**
 

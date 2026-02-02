@@ -1,7 +1,7 @@
 # Exploring AWS Services Lab - Solution
 
-**Student Name:** [Your Name]  
-**Date Completed:** [Date]
+**Student Name:** [Rizwan Nasir]  
+**Date Completed:** [02.02.2026]
 
 ---
 
@@ -53,44 +53,42 @@
 
 | Category | Services | Primary Use Case |
 |----------|----------|------------------|
-| Compute | [List 3-5 services] | [Use cases] |
-| Storage | [List 3-5 services] | [Use cases] |
-| Database | [List 3-5 services] | [Use cases] |
-| Networking | [List 3-5 services] | [Use cases] |
-| Security | [List 3-5 services] | [Use cases] |
-| Management | [List 3-5 services] | [Use cases] |
+| Compute | EC2, Lambda, Elastic Beanstalk| Running applications|
+| Storage | S3, EBS, EFS] | Storing data] |
+| Database | RDS, DynamoDB, ElastiCache | Managing data |
+| Networking | VPC, CloudFront, Route 53| Connecting resources|
+| Security | IAM, KMS, CloudTrail| Securing resources|
+| Management | CloudWatch, CloudFormation, Systems Manager | Monitoring & automation |
 
 ### Research Question Answers:
 
 **1. What's the difference between EC2 and Lambda?**
 
-[Your answer]
-
----
+---EC2 provides virtual servers that run continuously, manage the operating system, scaling, and pay for the time the instance runs regardless of usage. Lambda is serverless, upload code that runs only when triggered, AWS manages all infrastructure, and we pay only for actual execution time .
 
 **2. When would you use S3 vs EBS?**
 
 [Your answer]
 
----
+---S3 is object storage accessed via HTTP APIs, perfect for storing files like images, videos, backups, or static website content. It's highly durable, scalable to unlimited size, and accessible from anywhere. EBS is block storage that attaches to a single EC2 instance like a hard drive
 
 **3. What's the difference between RDS and DynamoDB?**
 
 [Your answer]
 
----
+---RDS is a managed relational database service supporting SQL databases, with tables, relationships, DynamoDB is a NoSQL database that stores data as key-value or document pairs, offering millisecond latency and automatic scaling
 
 **4. Why do you need a VPC?**
 
 [Your answer]
 
----
+---A VPC (Virtual Private Cloud) creates an isolated network environment within AWS where you control IP addressing, subnets, route tables, and security. It's essential for security , compliance, network architecture , and controlling traffic flow between resources.
 
 **5. What does CloudWatch monitor?**
 
 [Your answer]
 
----
+---CloudWatch monitors AWS resource metrics like EC2 CPU usage, disk I/O, network traffic, Lambda execution times, RDS database connections, and custom application metrics you define. It collects logs from applications and AWS services, sets alarms to trigger notifications or automated actions when thresholds are breached, and creates dashboards for visualizing system health. Essentially, it's your observability platform for understanding what's happening across your entire AWS infrastructure.
 
 ## Exercise 3: AWS CLI
 
@@ -98,11 +96,21 @@
 ```
 [Paste output of: aws --version]
 ```
-
+$ aws --version
+aws-cli/2.33.12 Python/3.13.11 Darwin/25.2.0 source/arm64
 ### Configuration:
 ```
 [Paste output of: aws configure list]
 ```
+$ aws --version
+aws-cli/2.33.12 Python/3.13.11 Darwin/25.2.0 source/arm64
+(base) Mac:cloud Eng sumera$ aws configure list
+NAME       : VALUE                    : TYPE             : LOCATION
+profile    : <not set>                : None             : None
+access_key : ****************al12     : shared-credentials-file : 
+secret_key : ****************8feb     : shared-credentials-file : 
+region     : us-east-1                : config-file      : ~/.aws/config
+
 
 ### CLI Outputs:
 
@@ -120,15 +128,15 @@ See attached `cli-outputs.txt` file for all command outputs.
 ### Pricing Worksheet:
 
 **1. EC2 t3.micro (Linux, us-east-1):**
-- On-Demand: $______ per hour
-- Monthly (730 hours): $______
+- On-Demand: $0.0116 per hour
+- Monthly (730 hours): $8.47
 - Free Tier eligible: [Yes/No]
 - Free Tier details: [hours/month free]
 
 **2. S3 Standard Storage:**
-- 100 GB monthly cost: $______
-- Free Tier: First ___ GB free for 12 months
-- Cost per GB: $______
+- 100 GB monthly cost: $$2.30
+- Free Tier: First __5 GB free for 12 months
+- Cost per GB: $$0.023 
 
 **3. RDS db.t3.micro (MySQL):**
 - Monthly cost: $______
