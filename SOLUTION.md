@@ -1,7 +1,7 @@
 # Exploring AWS Services Lab - Solution
 
-**Student Name:** [Your Name]  
-**Date Completed:** [Date]
+**Student Name:** Julio Aldana 
+**Date Completed:** 07/06/2026
 
 ---
 
@@ -10,28 +10,28 @@
 ### Part A: Service Discovery
 
 **EC2 (Compute):**
-- Purpose: [Your answer]
+- Purpose: It is a platform for creating, managing and monitoring virtual servers in the cloud, like virtual machines.
 - Screenshot: ![EC2 Dashboard](screenshots/console-navigation/ec2-dashboard.png)
 
 **S3 (Storage):**
-- Purpose: [Your answer]
+- Purpose: Object storage service for storing and retrieve any amount of data from anywhere
 - Screenshot: ![S3 Dashboard](screenshots/console-navigation/s3-dashboard.png)
 
 **RDS (Database):**
-- Purpose: [Your answer]
+- Purpose: It is a platform for creating databases with custom configurations.
 - Screenshot: ![RDS Dashboard](screenshots/console-navigation/rds-dashboard.png)
 
 **VPC (Networking):**
-- Purpose: [Your answer]
+- Purpose: Allow to manage the networking settings, shows the regions where to connect to the AWS Services
 - Screenshot: ![VPC Dashboard](screenshots/console-navigation/vpc-dashboard.png)
 
 **IAM (Security):**
-- Purpose: [Your answer]
+- Purpose: It is a platform to manage the access to the AWS account
 - Screenshot: ![IAM Dashboard](screenshots/console-navigation/iam-dashboard.png)
 
 ### Part B: Console Features
 
-**Lambda Category:** [Which category?]
+**Lambda Category:** Compute
 
 **Pinned Services:**
 ![S3 Pinned](screenshots/console-navigation/s3-pinned.png)
@@ -41,9 +41,9 @@
 
 **Region Selector:**
 ![Region Changed](screenshots/console-navigation/region-selector.png)
-- Original region: [region]
-- Changed to: [region]
-- Changed back: [Yes/No]
+- Original region: us-east-1
+- Changed to: us-west-2
+- Changed back: Yes
 
 ---
 
@@ -53,42 +53,43 @@
 
 | Category | Services | Primary Use Case |
 |----------|----------|------------------|
-| Compute | [List 3-5 services] | [Use cases] |
-| Storage | [List 3-5 services] | [Use cases] |
-| Database | [List 3-5 services] | [Use cases] |
-| Networking | [List 3-5 services] | [Use cases] |
-| Security | [List 3-5 services] | [Use cases] |
-| Management | [List 3-5 services] | [Use cases] |
+| Compute | EC2, Lambda, Elastic Beanstalk | Running applications and cloud services |
+| Storage | S3, EBS, EFS | Storage data |
+| Database | RDS, DynamoDB, ElastiCache| Managing data with custom configurations |
+| Networking | VPC, CloudFront, Route 53 | Connection of resources |
+| Security | IAM, KMS, CloudTrail | Identity and access management |
+| Management | CloudWatch, CouldFormation, Systems Manager | Monitoring cloud services |
 
 ### Research Question Answers:
 
 **1. What's the difference between EC2 and Lambda?**
 
-[Your answer]
+Lambda does not use servers to run the applications, it is more focused on the application itself (code)
 
 ---
 
 **2. When would you use S3 vs EBS?**
 
-[Your answer]
+S3 is used more for applications that need durable storage and more size. EBS is used more as a block storage, ideal to increase performance but reducing the volume of storage. 
 
 ---
 
 **3. What's the difference between RDS and DynamoDB?**
 
-[Your answer]
+RDS can be used when the data is highly structured and has relationships. 
+DynamoDB is used more for fast performance applications, when the data can be model without many relationships.
 
 ---
 
 **4. Why do you need a VPC?**
 
-[Your answer]
+To access to the cloud services from some server. It is important to have control on switching regions in case a server is overloaded.
 
 ---
 
 **5. What does CloudWatch monitor?**
 
-[Your answer]
+It monitors performance and operational metrics of AWS Services and applications.
 
 ---
 
@@ -96,12 +97,16 @@
 
 ### CLI Version:
 ```
-[Paste output of: aws --version]
+aws-cli/2.35.11 Python/3.14.5 Windows/11 exe/AMD64
 ```
 
 ### Configuration:
 ```
-[Paste output of: aws configure list]
+NAME       : VALUE                    : TYPE             : LOCATION
+profile    : <not set>                : None             : None
+access_key : ****************DG3T     : shared-credentials-file : 
+secret_key : ****************tzwJ     : shared-credentials-file : 
+region     : us-east-1                : config-file      : ~/.aws/config
 ```
 
 ### CLI Outputs:
@@ -109,9 +114,9 @@
 See attached `cli-outputs.txt` file for all command outputs.
 
 **Key findings:**
-- My AWS Account ID: [account-id]
-- Default region: [region]
-- Number of regions available: [number]
+- My AWS Account ID: AIDA4COT7F5XWDL6SF5LE
+- Default region: us-east-1
+- Number of regions available: 17
 
 ---
 
@@ -120,96 +125,95 @@ See attached `cli-outputs.txt` file for all command outputs.
 ### Pricing Worksheet:
 
 **1. EC2 t3.micro (Linux, us-east-1):**
-- On-Demand: $______ per hour
-- Monthly (730 hours): $______
-- Free Tier eligible: [Yes/No]
-- Free Tier details: [hours/month free]
+- On-Demand: $0.0104 per hour
+- Monthly (730 hours): $7.592
+- Free Tier eligible: Yes
+- Free Tier details: 750 hours/month free
 
 **2. S3 Standard Storage:**
-- 100 GB monthly cost: $______
-- Free Tier: First ___ GB free for 12 months
-- Cost per GB: $______
+- 100 GB monthly cost: $ 2,30 USD
+- Free Tier: First 5 GB free for 12 months
+- Cost per GB: $0,023 USD
 
 **3. RDS db.t3.micro (MySQL):**
-- Monthly cost: $______
-- Storage (20 GB): $______
-- Total: $______
-- Free Tier eligible: [Yes/No]
+- Monthly cost: $ 24.8200 USD
+- Storage (20 GB): $ 4.60 USD
+- Total: $4.60 USD
+- Free Tier eligible: Yes
 
 **4. Data Transfer OUT:**
-- 100 GB cost: $______
-- First ___ GB free per month
+- 100 GB cost: $ 2
+- First 100 GB free per month
 
 ### AWS Pricing Calculator Estimate:
 
 ![Pricing Calculator](screenshots/pricing-calculator.png)
 
-**Estimate Link:** [Paste your estimate link here]
+**Estimate Link:** https://calculator.aws/#/createCalculator/ec2-enhancement
 
-**Total Estimated Monthly Cost:** $______
+**Total Estimated Monthly Cost:** $16.492 ($2.3 with Free Trial)
 
 ---
 
 ## Exercise 5: Documentation Hunt
 
 ### EC2 Instance Types:
-- Documentation URL: [URL]
-- t3.medium vCPUs: ______
-- t3.medium memory: ______ GB
+- Documentation URL: https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-types.html
+- t3.medium vCPUs: 2
+- t3.medium memory: 4 GB
 
 ### S3 Storage Classes:
-- Documentation URL: [URL]
+- Documentation URL: https://docs.aws.amazon.com/s3/
 - All storage classes:
-  1. [Class name]
-  2. [Class name]
-  3. [Class name]
-  4. [Etc...]
-- Cheapest for archive: [Class name]
+  1. S3 Standard or S3 Express One Zone
+  2. S3 Standard-IA or S3 One Zone-IA
+  3. S3 Glacier
+- Cheapest for archive: S3 Glacier
 
 ### IAM Best Practices:
-- Documentation URL: [URL]
+- Documentation URL: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html?icmpid=docs_iam_console
 - Three best practices:
-  1. [Practice]
-  2. [Practice]
-  3. [Practice]
+  1. Require multi-factor authentication (MFA)
+  2. Use conditions in IAM policies to further restrict access
+  3. Use permissions boundaries to delegate permissions management within an account
 
 ### Free Tier Limits:
-- Documentation URL: [URL]
-- EC2 t2.micro hours/month: ______
-- S3 storage free: ______ GB
+- Documentation URL: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-free-tier.html?icmpid=docs_billing_hp-freetier
+- EC2 t2.micro hours/month: 750
+- S3 storage free: 5 GB
 
 ---
 
 ## Exercise 6: Regions and Availability Zones
 
 ### Your Current Region:
-- Region Name: [e.g., US East (N. Virginia)]
-- Region Code: [e.g., us-east-1]
-- Number of AZs: ______
+- Region Name: US East (N. Virginia)
+- Region Code: us-east-1
+- Number of AZs: 6
 
 ### Concept Questions:
 
 **What is the difference between a Region and an Availability Zone?**
 
-[Your answer]
+A region is a part of the world where AWS services are located. Availability Zone shows which of the regions are available for the customer.
 
 ---
 
 **Why does AWS have multiple regions?**
 
-[Your answer]
+To provide an efficient and powerful infrastructure, as well as meeting the legal requirements for data storage.
 
 ---
 
 **How many Availability Zones does each region typically have?**
 
-[Your answer]
+6
 
 ---
 
 **Can you deploy resources in multiple regions simultaneously?**
 
-[Your answer]
+Yes, but it must be configurated.
 
 ---
 
@@ -217,11 +221,11 @@ See attached `cli-outputs.txt` file for all command outputs.
 
 | Scenario | Best Region | Reasoning |
 |----------|-------------|-----------|
-| Serving users primarily in Europe | [region] | [Your reasoning] |
-| Lowest cost for non-critical workloads | [region] | [Your reasoning] |
-| GDPR compliance required | [region] | [Your reasoning] |
-| Serving users in Asia-Pacific | [region] | [Your reasoning] |
-| Need newest AWS services | [region] | [Your reasoning] |
+| Serving users primarily in Europe | eu-north-1 | Preserve data in Europe is legally required |
+| Lowest cost for non-critical workloads | us-east-1 | It is the less expensive server |
+| GDPR compliance required | ap-northeast-3 | Personal data remains in EU, Ireland is one of the oldest and widely used in Europe |
+| Serving users in Asia-Pacific | ca-central-1 | Reduce latency and increase performance if region is close geographically |
+| Need newest AWS services | us-east-1 | This region launches new services and features |
 
 ---
 
@@ -262,35 +266,35 @@ See attached `cli-outputs.txt` file for all command outputs.
 
 **What surprised you most about AWS services?**
 
-[Your answer]
+That you can split the resources which gives you the chance to increase perfomance if you done it cleverly.
 
 ---
 
 **Which AWS service are you most excited to learn about?**
 
-[Your answer]
+EC2 for running applications. 
 
 ---
 
 **How comfortable do you feel navigating the AWS Console now?**
 
-[Your answer: Scale 1-10 and why]
+7-10, as a beginner I consider I have made a quick ramp-up, but there is still to many things to learn
 
 ---
 
 ## Checklist
 
-- [ ] All service dashboards visited and documented
-- [ ] All CLI commands executed successfully
-- [ ] All pricing research completed
-- [ ] All documentation URLs found
-- [ ] Region analysis completed
-- [ ] All screenshots captured
-- [ ] All questions answered
-- [ ] Work committed to Git
-- [ ] Pull request created
+- [X] All service dashboards visited and documented
+- [X] All CLI commands executed successfully
+- [X] All pricing research completed
+- [X] All documentation URLs found
+- [X] Region analysis completed
+- [X] All screenshots captured
+- [X] All questions answered
+- [X] Work committed to Git
+- [X] Pull request created
 
 ---
 
-**Completed By:** [Your Name]  
-**Date:** [Date]
+**Completed By:** Julio Aldana 
+**Date:** 07/06/2026
