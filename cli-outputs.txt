@@ -8,7 +8,7 @@
 ```
 $ aws --version
 
-[Paste your output here]
+aws-cli/2.35.11 Python/3.14.5 Linux/5.15.167.4-microsoft-standard-WSL2 exe/x86_64.ubuntu.24
 ```
 
 ---
@@ -17,7 +17,13 @@ $ aws --version
 ```
 $ aws configure list
 
-[Paste your output here]
+
+NAME       : VALUE                    : TYPE             : LOCATION
+profile    : <not set>                : None             : None
+access_key : ****************6I6U     : shared-credentials-file : 
+secret_key : ****************Pfe1     : shared-credentials-file : 
+region     : us-east-1                : config-file      : ~/.aws/config
+
 ```
 
 ---
@@ -26,7 +32,13 @@ $ aws configure list
 ```
 $ aws sts get-caller-identity
 
-[Paste your output here]
+
+{
+    "UserId": "AIDAS62N5DSUQ4PDSWNWE",
+    "Account": "203637464233",
+    "Arn": "arn:aws:iam::203637464233:user/hquddus"
+}
+
 ```
 
 ---
@@ -35,7 +47,57 @@ $ aws sts get-caller-identity
 ```
 $ aws ec2 describe-regions --output table
 
-[Paste your output here]
+---------------------------------------------------------------------------------
+|                                DescribeRegions                                |
++-------------------------------------------------------------------------------+
+||                                   Regions                                   ||
+|+-----------------------------------+-------------------------+---------------+|
+||             Endpoint              |       OptInStatus       |  RegionName   ||
+|+-----------------------------------+-------------------------+---------------+|
+||  ec2.ap-south-1.amazonaws.com     |  opt-in-not-required    |  ap-south-1   ||
+|+-----------------------------------+-------------------------+---------------+|
+|||                                 Geography                                 |||
+:...skipping...
+---------------------------------------------------------------------------------
+|                                DescribeRegions                                |
++-------------------------------------------------------------------------------+
+||                                   Regions                                   ||
+|+-----------------------------------+-------------------------+---------------+|
+||             Endpoint              |       OptInStatus       |  RegionName   ||
+|+-----------------------------------+-------------------------+---------------+|
+||  ec2.ap-south-1.amazonaws.com     |  opt-in-not-required    |  ap-south-1   ||
+|+-----------------------------------+-------------------------+---------------+|
+|||                                 Geography                                 |||
+||+---------------------------------------------------------------------------+||
+:...skipping...
+---------------------------------------------------------------------------------
+|                                DescribeRegions                                |
++-------------------------------------------------------------------------------+
+||                                   Regions                                   ||
+|+-----------------------------------+-------------------------+---------------+|
+||             Endpoint              |       OptInStatus       |  RegionName   ||
+|+-----------------------------------+-------------------------+---------------+|
+||  ec2.ap-south-1.amazonaws.com     |  opt-in-not-required    |  ap-south-1   ||
+|+-----------------------------------+-------------------------+---------------+|
+|||                                 Geography                                 |||
+||+---------------------------------------------------------------------------+||
+|||                                   Name                                    |||
+:...skipping...
+---------------------------------------------------------------------------------
+|                                DescribeRegions                                |
++-------------------------------------------------------------------------------+
+||                                   Regions                                   ||
+|+-----------------------------------+-------------------------+---------------+|
+||             Endpoint              |       OptInStatus       |  RegionName   ||
+|+-----------------------------------+-------------------------+---------------+|
+||  ec2.ap-south-1.amazonaws.com     |  opt-in-not-required    |  ap-south-1   ||
+|+-----------------------------------+-------------------------+---------------+|
+|||                                 Geography                                 |||
+||+---------------------------------------------------------------------------+||
+|||                                   Name                                    |||
+||+---------------------------------------------------------------------------+||
+:
+
 ```
 
 ---
@@ -44,7 +106,7 @@ $ aws ec2 describe-regions --output table
 ```
 $ aws configure get region
 
-[Paste your output here]
+us-east-1
 ```
 
 ---
@@ -53,7 +115,8 @@ $ aws configure get region
 ```
 $ aws s3 ls
 
-[Paste your output here]
+$
+[empty]
 ```
 
 ---
@@ -62,7 +125,56 @@ $ aws s3 ls
 ```
 $ aws ec2 describe-instance-types --query 'InstanceTypes[?contains(InstanceType, `t2`) || contains(InstanceType, `t3`)].InstanceType' --output table
 
-[Paste your output here]
+
+
+|DescribeInstanceTypes|
++---------------------+
+|  t2.2xlarge         |
+|  t3a.2xlarge        |
+|  t3.2xlarge         |
+|  t3.large           |
+|  t3.xlarge          |
+|  t3.medium          |
+|  t3a.small          |
+|  t2.large           |
+|  t3a.medium         |
+|  t2.micro           |
+:...skipping...
+-----------------------
+|DescribeInstanceTypes|
++---------------------+
+|  t2.2xlarge         |
+|  t3a.2xlarge        |
+|  t3.2xlarge         |
+|  t3.large           |
+|  t3.xlarge          |
+|  t3.medium          |
+|  t3a.small          |
+|  t2.large           |
+|  t3a.medium         |
+|  t2.micro           |
+|  t3.nano            |
+:...skipping...
+-----------------------
+|DescribeInstanceTypes|
++---------------------+
+|  t2.2xlarge         |
+|  t3a.2xlarge        |
+|  t3.2xlarge         |
+|  t3.large           |
+|  t3.xlarge          |
+|  t3.medium          |
+|  t3a.small          |
+|  t2.large           |
+|  t3a.medium         |
+|  t2.micro           |
+|  t3.nano            |
+|  t3.micro           |
+|  t3a.large          |
+|  t2.medium          |
+|  t2.xlarge          |
+:...skipping...
+
 ```
 
 ---
@@ -71,11 +183,26 @@ $ aws ec2 describe-instance-types --query 'InstanceTypes[?contains(InstanceType,
 ```
 $ aws iam get-account-summary
 
-[Paste your output here]
+
+{
+    "SummaryMap": {
+        "GroupPolicySizeQuota": 5120,
+        "InstanceProfilesQuota": 1000,
+        "Policies": 0,
+        "GroupsPerUserQuota": 10,
+        "InstanceProfiles": 0,
+        "AttachedPoliciesPerUserQuota": 10,
+        "Users": 1,
+        "PoliciesQuota": 1500,
+        "Providers": 0,
+        "AccountMFAEnabled": 1,
+        "AccessKeysPerUserQuota": 2,
+        "AssumeRolePolicySizeQuota": 2048,
+:
 ```
 
 ---
 
 ## Bonus Commands (if completed)
 
-[Add any additional CLI commands you explored]
+NA
